@@ -82,3 +82,5 @@ allow-wildcard-paths = true
 [sources]
 unknown-registry = "deny"
 unknown-git = "deny"
+# Shared rusty_* crates are git dependencies on the rusty_mill monorepo.
+allow-git = ["https://github.com/Rusty-Mill/rusty_mill"]

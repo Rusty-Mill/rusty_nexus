@@ -5,10 +5,6 @@
  */
 export type GetSecretArgs = { 
 /**
- * Caller's plugin ID — used as the key namespace.
- */
-plugin_id: string, 
-/**
  * Short credential name (e.g. `"ssh_passphrase"`, `"api_key"`).
  */
 name: string, };

@@ -36,4 +36,15 @@ strict_approval: boolean,
  * isolated headless child process on a git-worktree checkout and merges
  * its branch back into the parent.
  */
-isolation: Isolation, };
+isolation: Isolation, 
+/**
+ * Nesting depth of this delegation (RFC 0007 follow-up). Never
+ * trusted from the model — the tool's model-facing JSON schema
+ * (`tool_registry.rs`) doesn't expose this field at all.
+ * `KernelToolBridge::dispatch` stamps the calling session's own
+ * depth onto every outgoing `delegate` call before it reaches
+ * here, overriding whatever the model itself may have set.
+ * Defaults to `0` for a top-level call issued outside any session
+ * (e.g. a CLI or IPC caller invoking `delegate` directly).
+ */
+delegation_depth: number, };

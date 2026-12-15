@@ -5,10 +5,6 @@
  */
 export type DeleteSecretArgs = { 
 /**
- * Caller's plugin ID — used as the key namespace.
- */
-plugin_id: string, 
-/**
  * Short credential name to delete.
  */
 name: string, };

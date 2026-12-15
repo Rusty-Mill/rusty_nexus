@@ -38,9 +38,6 @@ cargo test -p nexus-linkpreview --features ts-export --quiet --tests
 echo "[drift] regenerating IPC TS bindings (audit P1-3: git) …"
 cargo test -p nexus-git --features ts-export --quiet --tests
 
-echo "[drift] regenerating IPC TS bindings (audit P1-3: mcp) …"
-cargo test -p nexus-mcp --features ts-export --quiet --tests
-
 echo "[drift] regenerating IPC TS bindings (BL-076: lsp) …"
 cargo test -p nexus-lsp --features ts-export --quiet --tests
 
@@ -102,16 +99,11 @@ cargo test -p nexus-security --features ts-export --quiet --tests
 echo "[drift] regenerating IPC TS bindings (AA-07: collab) …"
 cargo test -p nexus-collab --features ts-export --quiet --tests
 
-echo "[drift] regenerating Phase 4 pilot IPC JSON Schemas (WI-36) …"
-cargo test -p nexus-bootstrap --test ipc_schema_emit --features ts-export --quiet
-
-# BL-137 — every plugin must publish bus events only under its own
-# `type_id` prefix (or to the kernel-shared topic allowlist). The
-# kernel enforces this at runtime, but many publish sites are
-# `let _ = ctx.publish(...)` so a namespace mismatch silently drops.
-# The static scan catches the bug at CI time.
-echo "[drift] enforcing IPC topic-prefix invariant (BL-137) …"
-cargo test -p nexus-bootstrap --test ipc_topic_prefix_invariant --quiet
+# FROZEN: `nexus-mcp` and `nexus-bootstrap` are excluded from the workspace
+# (they need the removed `rusty-mcp`; see FROZEN.md), so these steps are off
+# until they return: the nexus-mcp TS bindings, the bootstrap JSON Schemas
+# (`ipc_schema_emit`, WI-36) and the BL-137 topic-prefix invariant
+# (`ipc_topic_prefix_invariant`). Restore them with the crates.
 
 # BL-137 — regenerate the capability inventory at docs/generated/
 # capabilities.md from `Capability::ALL` + `risk_level`. The git diff

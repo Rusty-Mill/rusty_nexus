@@ -24,7 +24,7 @@ relpath: string,
 block_id?: string | null, 
 /**
  * Caret position as a character offset into the file
- * (CodeMirror `EditorSelection.main.head`). `None` when the
+ * (`CodeMirror` `EditorSelection.main.head`). `None` when the
  * publisher only knows the file (Phase 1.3 peers, idle focus).
  */
 offset?: number | null, 

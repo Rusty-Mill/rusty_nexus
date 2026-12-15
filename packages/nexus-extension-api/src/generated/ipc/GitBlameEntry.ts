@@ -2,7 +2,7 @@
 
 /**
  * BL-079 — one entry from `com.nexus.git::blame`. Wire-mirror of
- * [`crate::types::BlameEntry`] with serde / ts-rs / JsonSchema
+ * [`crate::types::BlameEntry`] with serde / ts-rs / `JsonSchema`
  * derivations the impl type doesn't carry.
  */
 export type GitBlameEntry = { 

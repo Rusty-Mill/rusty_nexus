@@ -5,10 +5,6 @@
  */
 export type SetSecretArgs = { 
 /**
- * Caller's plugin ID — used as the key namespace.
- */
-plugin_id: string, 
-/**
  * Short credential name.
  */
 name: string, 

@@ -61,6 +61,7 @@ impl PinnedServerCertVerifier {
     /// crypto provider — should not occur with the `ring`
     /// feature enabled in `Cargo.toml`.
     #[must_use]
+    #[allow(deprecated)] // rustls >= 0.23.48 deprecates the ring-only provider/builder; keeping behaviour as moved. Follow-up: choose a provider explicitly.
     pub fn new_with_webpki_roots() -> Arc<Self> {
         let mut roots = RootCertStore::empty();
         roots.extend(webpki_roots::TLS_SERVER_ROOTS.iter().cloned());
@@ -166,6 +167,7 @@ impl ServerCertVerifier for PinnedServerCertVerifier {
 /// `CryptoProvider not selected` panic on builds where multiple
 /// rustls feature combinations land in the dep graph.
 #[must_use]
+#[allow(deprecated)] // rustls >= 0.23.48 deprecates the ring-only provider/builder; keeping behaviour as moved. Follow-up: choose a provider explicitly.
 pub fn pinned_client_config() -> rustls::ClientConfig {
     let _ = rustls::crypto::ring::default_provider().install_default();
     let verifier = PinnedServerCertVerifier::new_with_webpki_roots();

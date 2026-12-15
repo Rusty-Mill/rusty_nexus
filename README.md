@@ -312,3 +312,12 @@ cargo build -p nexus-tui        # Build just the TUI
 ## License
 
 MIT OR Apache-2.0
+
+---
+
+> **Moved from `Rusty-Mill/rusty_mill` (`crates/apps/nexus`) on 2026-12-15**, with history
+> preserved for that path (history before the ADR-0003 layout move, 2026-10, is not carried).
+> Shared crates (`rusty_log`, `rusty_tokio`, `rusty_axum`, `rusty_ip`, `rusty_url`,
+> `rusty_atomic_file`) are git dependencies on `rusty_mill` `main`. Five crates stay
+> excluded from the workspace (`nexus-mcp`, `-remote`, `-cli`, `-tui`, `-bootstrap`);
+> see `FROZEN.md`.

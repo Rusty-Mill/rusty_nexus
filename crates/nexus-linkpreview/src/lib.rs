@@ -525,7 +525,7 @@ mod tests {
     mod address_conformance {
         include!(concat!(
             env!("CARGO_MANIFEST_DIR"),
-            "/../../../../foundation/rusty_ip/tests/ssrf_conformance/policy.rs"
+            "/../../tests/shared/ssrf_policy.rs"
         ));
     }
 

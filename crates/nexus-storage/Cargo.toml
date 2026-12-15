@@ -71,4 +71,3 @@ ts-export = ["dep:ts-rs", "dep:schemars"]
 
 [dev-dependencies]
 tempfile = { workspace = true }
-filetime = { workspace = true }

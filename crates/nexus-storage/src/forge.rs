@@ -275,7 +275,6 @@ pub struct ForgeLock {
 mod tests {
     use std::fs;
 
-    use filetime::{set_file_mtime, FileTime};
     use tempfile::TempDir;
 
     use super::*;
@@ -445,9 +444,12 @@ mod tests {
         fs::write(&stale, b"old").expect("write stale");
 
         // Set mtime 2 hours in the past
-        let two_hours_ago =
-            FileTime::from_system_time(SystemTime::now() - Duration::from_secs(7200));
-        set_file_mtime(&stale, two_hours_ago).expect("set mtime");
+        let two_hours_ago = SystemTime::now() - Duration::from_secs(7200);
+        fs::File::options()
+            .write(true)
+            .open(&stale)
+            .and_then(|f| f.set_modified(two_hours_ago))
+            .expect("set mtime");
 
         forge.clean_temp().expect("clean_temp");
         assert!(!stale.exists(), "stale file should have been removed");

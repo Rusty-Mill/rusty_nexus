@@ -699,8 +699,6 @@ mod tests {
     /// filesystems with coarse mtime resolution.
     #[test]
     fn reconcile_detects_same_size_content_change_via_mtime() {
-        use filetime::{set_file_mtime, FileTime};
-
         let dir = TempDir::new().unwrap();
         let forge_root = dir.path();
         std::fs::create_dir_all(forge_root.join("notes")).unwrap();
@@ -714,10 +712,12 @@ mod tests {
         // unambiguously later than whatever `modified_at` the first
         // reconcile just wrote.
         write_file(forge_root, "notes/b.md", "# BBBB\n");
-        let future = FileTime::from_system_time(
-            std::time::SystemTime::now() + std::time::Duration::from_secs(5),
-        );
-        set_file_mtime(forge_root.join("notes/b.md"), future).unwrap();
+        let future = std::time::SystemTime::now() + std::time::Duration::from_secs(5);
+        std::fs::File::options()
+            .write(true)
+            .open(forge_root.join("notes/b.md"))
+            .and_then(|f| f.set_modified(future))
+            .unwrap();
 
         let delta = reconcile(&conn, forge_root).unwrap();
         assert_eq!(

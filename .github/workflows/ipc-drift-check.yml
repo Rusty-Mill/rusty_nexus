@@ -19,6 +19,8 @@ on:
   # own `#[ts(export, ...)]` types. Running on every PR is the safe default;
   # `cargo test -p nexus-plugin-api --features ts-export` etc. are no-ops when
   # nothing changed.
+  merge_group:
+    types: [checks_requested]
   pull_request:
     branches: [main]
   push:
